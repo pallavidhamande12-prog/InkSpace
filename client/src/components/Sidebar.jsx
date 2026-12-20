@@ -1,6 +1,27 @@
+import { useState } from "react";
+import { signOut } from "firebase/auth";
 import { FileText, Clock, Star, Share2, Plus, LogOut } from "lucide-react";
+import { auth } from "../firebase/firebase";
 
-function Sidebar() {
+function Sidebar({ user }) {
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
+
+  async function handleSignOut() {
+    setIsSigningOut(true);
+    setSignOutError("");
+
+    try {
+      await signOut(auth);
+    } catch (error) {
+      setSignOutError(error.message);
+      setIsSigningOut(false);
+    }
+  }
+
+  const displayName = user.displayName || user.email || "User";
+  const avatarLetter = displayName.charAt(0).toUpperCase();
+
   return (
     <aside className="sidebar">
 
@@ -49,17 +70,31 @@ function Sidebar() {
 
       {/* User Profile */}
       <div className="sidebar-profile">
-        <div className="profile-avatar">U</div>
-
-        <div className="profile-details">
-          <h4>User</h4>
-          <p>Free Account</p>
+        <div className="profile-avatar" aria-hidden="true">
+          {avatarLetter}
         </div>
 
-        <button className="logout-button" title="Sign Out">
+        <div className="profile-details">
+          <h4 title={displayName}>{displayName}</h4>
+          <p title={user.email || ""}>{user.email || "Google Account"}</p>
+        </div>
+
+        <button
+          className="logout-button"
+          type="button"
+          title="Sign Out"
+          aria-label="Sign out"
+          onClick={handleSignOut}
+          disabled={isSigningOut}
+        >
           <LogOut size={18} />
         </button>
       </div>
+      {signOutError && (
+        <p className="sidebar-auth-error" role="alert">
+          Sign-out failed: {signOutError}
+        </p>
+      )}
 
     </aside>
   );
