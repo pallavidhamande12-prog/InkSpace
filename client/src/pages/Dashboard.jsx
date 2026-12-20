@@ -2,7 +2,7 @@ import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import NoteCard from "../components/NoteCard";
 
-function Dashboard() {
+function Dashboard({ user }) {
 
   // Temporary sample notes
   const notes = [
@@ -39,7 +39,7 @@ function Dashboard() {
   return (
     <div className="app-container">
 
-      <Sidebar />
+      <Sidebar user={user} />
 
       <main className="main-content">
 

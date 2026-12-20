@@ -9,6 +9,27 @@
   color: var(--color-text);
 }
 
+.auth-status {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: var(--color-background);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.auth-status p {
+  color: var(--color-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.auth-status h1 {
+  font-size: 22px;
+}
+
 .main-content {
   flex: 1;
   width: min(100% - 255px, 1440px);
@@ -154,12 +175,26 @@
 .profile-details h4 {
   font-size: 12px;
   font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile-details p {
   font-size: 11px;
   color: var(--color-muted);
   margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-auth-error {
+  margin-top: 10px;
+  color: #ff9a9a;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .logout-button,
@@ -185,6 +220,11 @@
 .note-menu-button:hover,
 .favourite-button:hover {
   color: var(--color-accent-light);
+}
+
+.logout-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 /* ==============================
