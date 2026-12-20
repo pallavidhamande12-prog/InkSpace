@@ -1,0 +1,75 @@
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #e8edf7;
+  background: #101827;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-background: #101827;
+  --color-sidebar: #0b1220;
+  --color-surface: #17243a;
+  --color-surface-hover: #1a2a43;
+  --color-icon-surface: #243e63;
+  --color-active: #1c3154;
+  --color-border: #25334a;
+  --color-border-strong: #293b56;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-light: #8ab8ff;
+  --color-text: #e8edf7;
+  --color-secondary: #a7b5ca;
+  --color-muted: #8291a9;
+  --radius-small: 9px;
+  --radius-medium: 12px;
+  --radius-large: 15px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+body,
+button,
+input {
+  font-family: inherit;
+}
+
+button,
+input {
+  font-size: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.42);
+  color: white;
+}
+
+#root {
+  min-width: 320px;
+  min-height: 100vh;
+}
