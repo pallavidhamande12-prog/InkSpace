@@ -1,6 +1,6 @@
 import { Search, Plus, Bell } from "lucide-react";
 
-function Header() {
+function Header({ onCreateNote }) {
   return (
     <header className="dashboard-header">
 
@@ -24,7 +24,10 @@ function Header() {
           <Bell size={19} />
         </button>
 
-        <button className="header-create-button">
+        <button
+          className="header-create-button"
+          onClick={onCreateNote}
+        >
           <Plus size={18} />
           New Note
         </button>

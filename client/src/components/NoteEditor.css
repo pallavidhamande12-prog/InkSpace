@@ -1,0 +1,165 @@
+/* Background overlay */
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 35, 0.65);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Editor container */
+.note-editor {
+  background: #ffffff;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: editorAppear 0.25s ease;
+}
+
+@keyframes editorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.editor-header h2 {
+  font-size: 22px;
+  color: #172554;
+  margin: 0;
+}
+
+.editor-close-button {
+  border: none;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 25px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Inputs */
+.editor-title-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #172554;
+  padding: 12px 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.editor-content-input {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #334155;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.editor-content-input:focus {
+  border-color: #6366f1;
+}
+
+.editor-title-input::placeholder,
+.editor-content-input::placeholder {
+  color: #94a3b8;
+}
+
+.editor-error {
+  margin-top: 12px;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.editor-cancel-button,
+.editor-save-button {
+  padding: 11px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.editor-cancel-button {
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+}
+
+.editor-cancel-button:hover {
+  background: #e2e8f0;
+}
+
+.editor-save-button {
+  background: #4f46e5;
+  border: none;
+  color: white;
+}
+
+.editor-save-button:hover {
+  background: #4338ca;
+}
+
+.editor-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.editor-close-button:disabled,
+.editor-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .note-editor {
+    padding: 22px;
+  }
+
+  .editor-header h2 {
+    font-size: 19px;
+  }
+}

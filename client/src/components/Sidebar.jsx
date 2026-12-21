@@ -3,7 +3,7 @@ import { signOut } from "firebase/auth";
 import { FileText, Clock, Star, Share2, Plus, LogOut } from "lucide-react";
 import { auth } from "../firebase/firebase";
 
-function Sidebar({ user }) {
+function Sidebar({ user, onCreateNote }) {
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState("");
 
@@ -38,8 +38,12 @@ function Sidebar({ user }) {
       </div>
 
       {/* Create Note Button */}
-      <button className="create-button">
-        <Plus size={18} />
+      <button
+        className="create-button"
+        type="button"
+        onClick={onCreateNote}
+      >
+      <Plus size={18} />
         Create New
       </button>
 

@@ -33,4 +33,5 @@ export const auth = initializeAuth(app, {
   persistence: browserLocalPersistence,
   popupRedirectResolver: browserPopupRedirectResolver,
 });
+window.inkspaceAuth = auth;
 export const googleProvider = new GoogleAuthProvider();
