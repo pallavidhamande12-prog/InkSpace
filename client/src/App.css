@@ -447,6 +447,17 @@
   justify-content: center;
 }
 
+.note-card.is-locked .note-icon {
+  color: #f2c56b;
+}
+
+.note-lock-indicator {
+  display: inline-block;
+  margin-left: 4px;
+  color: #f2c56b;
+  vertical-align: -2px;
+}
+
 .note-menu-button {
   padding: 5px;
   border-radius: 6px;
@@ -544,10 +555,26 @@
   line-height: 1.5;
 }
 
+.notes-action-notice {
+  margin-bottom: 14px;
+  color: #9bd6ad;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .favourite-button {
   padding: 5px;
   margin: -5px;
   border-radius: 6px;
+}
+
+.favourite-button.is-favourite {
+  color: #f5c451;
+}
+
+.favourite-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 /* ==============================

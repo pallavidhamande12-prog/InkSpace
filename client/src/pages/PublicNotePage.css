@@ -1,0 +1,143 @@
+.public-note-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.public-note-card {
+  width: min(100%, 820px);
+  max-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-large);
+  background: var(--color-sidebar);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+}
+
+.public-note-header {
+  padding: 26px 32px 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.public-note-brand {
+  margin-bottom: 14px;
+  color: var(--color-accent-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.public-note-header h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.public-note-body {
+  min-height: 150px;
+  overflow: auto;
+  padding: 28px 32px;
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.public-note-body > :first-child {
+  margin-top: 0;
+}
+
+.public-note-body > :last-child {
+  margin-bottom: 0;
+}
+
+.public-note-body h1,
+.public-note-body h2,
+.public-note-body h3,
+.public-note-body h4,
+.public-note-body h5,
+.public-note-body h6 {
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+.public-note-body a {
+  color: #8dbaff;
+  overflow-wrap: anywhere;
+}
+
+.public-note-body blockquote {
+  margin-left: 0;
+  padding-left: 14px;
+  border-left: 3px solid #477bc2;
+  color: var(--color-muted);
+}
+
+.public-note-body pre {
+  overflow-x: auto;
+  padding: 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.public-note-body code {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.public-note-body :not(pre) > code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.public-note-footer {
+  padding: 15px 32px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.public-note-status,
+.public-note-error {
+  margin: 0;
+}
+
+.public-note-status {
+  color: var(--color-muted);
+}
+
+.public-note-error {
+  color: #ff9a9a;
+}
+
+@media (max-width: 600px) {
+  .public-note-page {
+    align-items: start;
+    padding: 12px;
+  }
+
+  .public-note-card {
+    max-height: calc(100vh - 24px);
+    border-radius: var(--radius-medium);
+  }
+
+  .public-note-header,
+  .public-note-body {
+    padding: 22px;
+  }
+
+  .public-note-footer {
+    padding: 13px 22px;
+  }
+}

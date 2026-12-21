@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
+import PublicNotePage from "./pages/PublicNotePage";
 import { auth } from "./firebase/firebase";
 import "./App.css";
 
@@ -9,6 +10,13 @@ function App() {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState("");
+  const [pathname, setPathname] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const handleNavigation = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", handleNavigation);
+    return () => window.removeEventListener("popstate", handleNavigation);
+  }, []);
 
   useEffect(() => {
     return onAuthStateChanged(
@@ -24,6 +32,15 @@ function App() {
       },
     );
   }, []);
+
+  const publicNoteMatch = pathname.match(/^\/shared\/([^/]+)\/?$/);
+  if (publicNoteMatch) {
+    return (
+      <PublicNotePage
+        shareToken={publicNoteMatch[1]}
+      />
+    );
+  }
 
   if (isLoading) {
     return (

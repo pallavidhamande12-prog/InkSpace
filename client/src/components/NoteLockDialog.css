@@ -1,0 +1,138 @@
+.note-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 15, 35, 0.68);
+  backdrop-filter: blur(5px);
+}
+
+.note-lock-dialog {
+  width: min(100%, 440px);
+  padding: 24px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-large);
+  background: var(--color-sidebar);
+  color: var(--color-text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.note-lock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.note-lock-header h2 {
+  font-size: 19px;
+}
+
+.note-lock-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-secondary);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.note-lock-note-title {
+  margin-top: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.note-lock-description {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.note-lock-pin-label {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--color-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note-lock-pin-label input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  outline: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 18px;
+  letter-spacing: 0.35em;
+}
+
+.note-lock-pin-label input:focus {
+  border-color: var(--color-accent);
+}
+
+.note-lock-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.note-lock-actions button {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: var(--radius-small);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note-lock-cancel {
+  background: var(--color-surface);
+  color: var(--color-secondary);
+}
+
+.note-lock-submit {
+  background: var(--color-accent);
+  color: white;
+}
+
+.note-lock-remove {
+  background: rgba(185, 28, 28, 0.18);
+  color: #ffb0b0;
+}
+
+.note-lock-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.note-lock-error {
+  margin-top: 12px;
+  color: #ff9a9a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .note-lock-dialog {
+    padding: 20px;
+  }
+
+  .note-lock-actions {
+    flex-wrap: wrap;
+  }
+
+  .note-lock-actions button {
+    flex: 1 1 auto;
+  }
+}

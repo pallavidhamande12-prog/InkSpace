@@ -1,10 +1,12 @@
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import "./NoteEditor.css";
 
-function NoteEditor({ note, onSave, onClose, isSaving }) {
+function NoteEditor({ note, onSave, onClose, onRelock, isSaving }) {
   const [title, setTitle] = useState(note?.title || "");
   const [content, setContent] = useState(note?.content || "");
   const [saveError, setSaveError] = useState("");
+  const [activeView, setActiveView] = useState("edit");
   const isEditing = Boolean(note);
 
   const handleSubmit = async (event) => {
@@ -34,6 +36,17 @@ function NoteEditor({ note, onSave, onClose, isSaving }) {
         <div className="editor-header">
           <h2>{isEditing ? "Edit Note" : "Create New Note"}</h2>
 
+          {note?.isLocked && (
+            <button
+              type="button"
+              className="editor-lock-again-button"
+              onClick={onRelock}
+              disabled={isSaving}
+            >
+              Lock Again
+            </button>
+          )}
+
           <button
             type="button"
             className="editor-close-button"
@@ -59,17 +72,59 @@ function NoteEditor({ note, onSave, onClose, isSaving }) {
             }}
           />
 
-          <textarea
-            className="editor-content-input"
-            placeholder="Start writing your thoughts..."
-            value={content}
-            disabled={isSaving}
-            onChange={(event) => {
-              setContent(event.target.value);
-              setSaveError("");
-            }}
-            rows={10}
-          />
+          <div className="editor-view-controls" role="group" aria-label="Note content view">
+            <button
+              type="button"
+              className={`editor-view-button${activeView === "edit" ? " is-active" : ""}`}
+              aria-pressed={activeView === "edit"}
+              onClick={() => setActiveView("edit")}
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              className={`editor-view-button${activeView === "preview" ? " is-active" : ""}`}
+              aria-pressed={activeView === "preview"}
+              onClick={() => setActiveView("preview")}
+            >
+              Preview
+            </button>
+          </div>
+
+          <div className="editor-workspace">
+            <section
+              className={`editor-pane editor-pane-edit${activeView !== "edit" ? " editor-pane-mobile-hidden" : ""}`}
+              aria-label="Note content editor"
+            >
+              <h3 className="editor-pane-title">Write plain text or Markdown</h3>
+              <textarea
+                className="editor-content-input"
+                placeholder="Write freely, with or without Markdown..."
+                value={content}
+                disabled={isSaving}
+                onChange={(event) => {
+                  setContent(event.target.value);
+                  setSaveError("");
+                }}
+                rows={10}
+                aria-label="Note content; Markdown formatting is optional"
+              />
+            </section>
+
+            <section
+              className={`editor-pane editor-pane-preview${activeView !== "preview" ? " editor-pane-mobile-hidden" : ""}`}
+              aria-label="Markdown preview"
+            >
+              <h3 className="editor-pane-title">Preview</h3>
+              <div className="editor-preview">
+                {content.trim() ? (
+                  <ReactMarkdown>{content}</ReactMarkdown>
+                ) : (
+                  <p className="editor-preview-empty">Your formatted note will appear here.</p>
+                )}
+              </div>
+            </section>
+          </div>
 
           {saveError && (
             <p className="editor-error" role="alert">

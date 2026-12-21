@@ -3,7 +3,12 @@ import { signOut } from "firebase/auth";
 import { FileText, Clock, Star, Share2, Plus, LogOut } from "lucide-react";
 import { auth } from "../firebase/firebase";
 
-function Sidebar({ user, onCreateNote }) {
+function Sidebar({
+  user,
+  onCreateNote,
+  activeSection,
+  onNavigate,
+}) {
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState("");
 
@@ -50,22 +55,42 @@ function Sidebar({ user, onCreateNote }) {
       {/* Navigation */}
       <nav className="sidebar-navigation">
 
-        <button className="nav-item active">
+        <button
+          className={`nav-item${activeSection === "all" ? " active" : ""}`}
+          type="button"
+          aria-current={activeSection === "all" ? "page" : undefined}
+          onClick={() => onNavigate("all")}
+        >
           <FileText size={18} />
           All Notes
         </button>
 
-        <button className="nav-item">
+        <button
+          className={`nav-item${activeSection === "recent" ? " active" : ""}`}
+          type="button"
+          aria-current={activeSection === "recent" ? "page" : undefined}
+          onClick={() => onNavigate("recent")}
+        >
           <Clock size={18} />
           Recently Edited
         </button>
 
-        <button className="nav-item">
+        <button
+          className={`nav-item${activeSection === "favorites" ? " active" : ""}`}
+          type="button"
+          aria-current={activeSection === "favorites" ? "page" : undefined}
+          onClick={() => onNavigate("favorites")}
+        >
           <Star size={18} />
-          Favourites
+          Favorites
         </button>
 
-        <button className="nav-item">
+        <button
+          className={`nav-item${activeSection === "shared" ? " active" : ""}`}
+          type="button"
+          aria-current={activeSection === "shared" ? "page" : undefined}
+          onClick={() => onNavigate("shared")}
+        >
           <Share2 size={18} />
           Publicly Shared
         </button>
